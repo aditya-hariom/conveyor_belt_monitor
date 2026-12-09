@@ -1,0 +1,108 @@
+source:
+  source: sample_videos/real_conveyor.mp4
+  target_width: 1280
+  target_height: 720
+  fps_override: null
+  loop_video: false
+  max_frames: null
+  output_video_path: outputs/real_conveyor_processed.mp4
+  output_metrics_csv: outputs/real_conveyor_metrics.csv
+  display: true
+
+detector:
+  backend: hybrid
+  model_path: yolov8s-worldv2.pt
+  device: cpu
+  conf_threshold: 0.22
+  low_conf_threshold: 0.10
+  iou_threshold: 0.45
+  imgsz: 416
+  classes: null
+  custom_classes:
+    - cardboard box
+    - parcel
+  agnostic_nms: true
+  max_det: 40
+  half: false
+  roi_normalized:
+    - 0.0
+    - 0.16
+    - 1.0
+    - 0.88
+  belt_filter_polygon_norm:
+    - [0.00, 0.27]
+    - [1.00, 0.49]
+    - [1.00, 0.81]
+    - [0.00, 0.42]
+  min_box_area_px: 2800
+  max_box_area_ratio: 0.30
+
+tracker:
+  track_high_thresh: 0.22
+  track_low_thresh: 0.10
+  new_track_thresh: 0.25
+  match_thresh: 0.72
+  second_match_thresh: 0.82
+  unconfirmed_match_thresh: 0.80
+  max_time_lost: 20
+  min_hits_to_confirm: 2
+  distance_cost_weight: 0.25
+  max_center_dist_ratio: 1.5
+
+counter:
+  line_p1_norm: [0.49, 0.35]
+  line_p2_norm: [0.43, 0.63]
+  direction: right_to_left
+  hysteresis_px: 10.0
+  segment_margin_px: 55.0
+
+# Note: Real stock video has no physical ruler/fiducial markers;
+# 2.40m x 0.60m is an approximate parcel-belt reference geometry.
+# Replace with exact tape measurements for plant calibration.
+calibration:
+  mode: homography
+  homography_image_points_norm:
+    - [0.00, 0.27]
+    - [1.00, 0.49]
+    - [1.00, 0.81]
+    - [0.00, 0.42]
+  homography_world_points_m:
+    - [0.0, 0.0]
+    - [2.40, 0.0]
+    - [2.40, 0.60]
+    - [0.0, 0.60]
+
+speed:
+  ema_alpha: 0.28
+  window_frames: 6
+  min_dt_sec: 0.001
+  max_speed_mps: 6.0
+  stationary_thresh_mps: 0.02
+
+belt_speed:
+  roi_polygon_norm:
+    - [0.02, 0.28]
+    - [0.98, 0.50]
+    - [0.98, 0.79]
+    - [0.02, 0.41]
+  object_mask_padding_px: 18
+  max_corners: 160
+  feature_quality: 0.01
+  min_feature_distance: 12
+  min_valid_features: 8
+  fb_error_thresh_px: 2.0
+  ema_alpha: 0.25
+  expected_direction: [-0.95, -0.31]
+  stop_speed_thresh_mps: 0.03
+  stop_speed_thresh_pxps: 10.0
+  stop_debounce_frames: 5
+  run_debounce_frames: 3
+  use_dense_fallback: true
+
+display:
+  show_trails: true
+  trail_length: 20
+  show_belt_roi: true
+  show_belt_vectors: true
+  show_confidence: true
+  window_name: Guardex AI - Real Parcel Conveyor

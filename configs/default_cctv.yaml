@@ -1,0 +1,131 @@
+source:
+  source: sample_videos/conveyor_cctv_demo.mp4
+  target_width: 1280
+  target_height: 720
+  fps_override: null
+  loop_video: false
+  max_frames: null
+  output_video_path: outputs/demo_processed.mp4
+  output_metrics_csv: outputs/demo_metrics.csv
+  display: true
+detector:
+  backend: yolo
+  model_path: yolov8n.pt
+  device: auto
+  conf_threshold: 0.2
+  low_conf_threshold: 0.1
+  iou_threshold: 0.45
+  imgsz: 640
+  classes:
+  - 39
+  - 41
+  - 47
+  - 49
+  custom_classes: null
+  agnostic_nms: true
+  max_det: 50
+  half: false
+  roi_normalized:
+  - 0.0
+  - 0.22
+  - 1.0
+  - 0.68
+  belt_filter_polygon_norm:
+  - - 0.09
+    - 0.405
+  - - 0.91
+    - 0.405
+  - - 0.985
+    - 0.585
+  - - 0.015
+    - 0.585
+  min_box_area_px: 400
+  max_box_area_ratio: 0.55
+tracker:
+  track_high_thresh: 0.2
+  track_low_thresh: 0.1
+  new_track_thresh: 0.22
+  match_thresh: 0.7
+  second_match_thresh: 0.8
+  unconfirmed_match_thresh: 0.8
+  max_time_lost: 20
+  min_hits_to_confirm: 2
+  distance_cost_weight: 0.25
+  max_center_dist_ratio: 1.5
+counter:
+  line_p1_norm:
+  - 0.5170833468437195
+  - 0.34
+  line_p2_norm:
+  - 0.5202082991600037
+  - 0.64
+  direction: left_to_right
+  hysteresis_px: 8.0
+  segment_margin_px: 25.0
+calibration:
+  mode: homography
+  scale_p1_norm:
+  - 0.2
+  - 0.3
+  scale_p2_norm:
+  - 0.2
+  - 0.75
+  scale_known_distance_m: 0.6
+  homography_image_points_norm:
+  - - 0.09
+    - 0.405
+  - - 0.91
+    - 0.405
+  - - 0.985
+    - 0.585
+  - - 0.015
+    - 0.585
+  homography_world_points_m:
+  - - 0.0
+    - 0.0
+  - - 2.4
+    - 0.0
+  - - 2.4
+    - 0.6
+  - - 0.0
+    - 0.6
+speed:
+  ema_alpha: 0.3
+  window_frames: 5
+  min_dt_sec: 0.001
+  max_speed_mps: 8.0
+  max_speed_pxps: 4000.0
+  stationary_thresh_mps: 0.02
+  stationary_thresh_pxps: 8.0
+belt_speed:
+  roi_polygon_norm:
+  - - 0.09
+    - 0.42
+  - - 0.91
+    - 0.42
+  - - 0.96
+    - 0.57
+  - - 0.04
+    - 0.57
+  object_mask_padding_px: 16
+  max_corners: 160
+  feature_quality: 0.01
+  min_feature_distance: 12
+  min_valid_features: 8
+  fb_error_thresh_px: 2.0
+  ema_alpha: 0.25
+  expected_direction:
+  - 1.0
+  - 0.0
+  stop_speed_thresh_mps: 0.03
+  stop_speed_thresh_pxps: 10.0
+  stop_debounce_frames: 5
+  run_debounce_frames: 3
+  use_dense_fallback: true
+display:
+  show_trails: true
+  trail_length: 20
+  show_belt_roi: true
+  show_belt_vectors: true
+  show_confidence: true
+  window_name: Guardex AI - Conveyor Belt Monitor

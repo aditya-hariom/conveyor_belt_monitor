@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+weights/
+yolov8s-worldv2.pt
+outputs/real_median_bg.jpg
+outputs/real_preview_*.jpg

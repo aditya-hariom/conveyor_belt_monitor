@@ -1,0 +1,7 @@
+opencv-python>=4.9.0
+ultralytics>=8.2.0
+numpy>=1.26.0
+scipy>=1.11.0
+PyYAML>=6.0.1
+pytest>=8.0.0
+streamlit>=1.32.0
